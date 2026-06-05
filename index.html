@@ -1,9 +1,135 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-<title>www.ren</title>
+    <!-- 网页编码、移动端适配 禁止修改 -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--【改标题：浏览器标签文字】已预设域名 wwww.ren -->
+    <title>个人主页 | wwww.ren</title>
+
+    <!-- 公共CDN资源，样式+图标，不用改动 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+
+    <!-- 主题配色设置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        main: '#9333ea',/*【修改颜色】紫色主色调，可替换十六进制色号*/
+                        bgDark: '#0f172a'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- 全局自定义样式，动画、毛玻璃不用修改 -->
+    <style>
+        html {scroll-behavior: smooth;}
+        .glass {background: rgba(255,255,255,0.08);backdrop-filter: blur(10px);border:1px solid rgba(255,255,255,0.12);}
+        .up-float{animation: updown 3.8s infinite ease-in-out;}
+        @keyframes updown{0%,100%{transform: translateY(0);}50%{transform: translateY(-14px);}}
+    </style>
 </head>
-<body>
-<h1>欢迎访问 www.ren</h1>
+<!-- 页面整体渐变背景 -->
+<body class="min-h-screen bg-gradient-to-br from-slate-950 via-bgDark to-purple-950 text-slate-100">
+
+    <!-- 顶部导航栏区域 -->
+    <nav class="fixed top-0 left-0 w-full glass z-[999] py-[18px] px-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <!-- 网站logo名称 -->
+            <a href="#" class="text-2xl font-bold text-main">wwww.ren</a>
+            <!-- 导航菜单文字，按需增删 -->
+            <div class="space-x-7 text-[15px]">
+                <a href="#home" class="hover:text-main transition-all duration-200">首页</a>
+                <a href="#intro" class="hover:text-main transition-all duration-200">关于</a>
+                <a href="#item" class="hover:text-main transition-all duration-200">项目</a>
+                <a href="#mail" class="hover:text-main transition-all duration-200">联络</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首屏主页区域 -->
+    <section id="home" class="pt-36 pb-28 px-6">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1">
+                <p class="text-main mb-2">欢迎到访本站</p>
+                <!--【修改昵称】在这里替换你的个人称呼】 -->
+                <h1 class="text-[clamp(2rem,5vw,3.2rem)] font-bold mb-4">域名爱好者｜建站玩家</h1>
+                <!--【修改简介文案】 -->
+                <p class="text-slate-300 text-lg mb-7">深耕域名收藏、静态站点部署、服务器运维，本站域名为 wwww.ren。</p>
+                <a href="#intro" class="px-7 py-3 rounded-full bg-main hover:bg-purple-700 transition shadow-lg shadow-purple-900/40">查看详情 <i class="fa fa-angle-right ml-1"></i></a>
+            </div>
+            <!-- 右侧悬浮头像图标 -->
+            <div class="w-60 h-60 rounded-full glass flex items-center justify-center up-float">
+                <i class="fa fa-user-circle-o text-[115px] text-main"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我板块 -->
+    <section id="intro" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-11 after:block after:w-14 after:h-[2px] after:bg-main after:mx-auto after:mt-3">关于本站</h2>
+            <div class="glass rounded-2xl p-8">
+                <!--【修改个人介绍正文】 -->
+                <p class="text-slate-300 leading-loose">长期收藏优质域名，熟练使用GitHub Pages搭建静态网站，擅长自定义域名DNS解析绑定、域名备案相关常识，日常折腾VPS与各类建站环境。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目/擅长卡片区 -->
+    <section id="item" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-11 after:block after:w-14 after:h-[2px] after:bg-main after:mx-auto after:mt-3">擅长领域</h2>
+            <div class="grid md:grid-cols-3 gap-7">
+                <!--卡片1-->
+                <div class="glass rounded-xl p-7 hover:-translate-y-[6px] transition duration-300">
+                    <i class="fa fa-globe text-4xl text-main mb-4"></i>
+                    <h3 class="text-xl font-medium mb-2">域名收藏</h3>
+                    <p class="text-slate-400">域名选购、估值、域名解析配置</p>
+                </div>
+                <!--卡片2-->
+                <div class="glass rounded-xl p-7 hover:-translate-y-[6px] transition duration-300">
+                    <i class="fa fa-code text-4xl text-main mb-4"></i>
+                    <h3 class="text-xl font-medium mb-2">静态建站</h3>
+                    <p class="text-slate-400">Github Pages一键部署静态网站</p>
+                </div>
+                <!--卡片3-->
+                <div class="glass rounded-xl p-7 hover:-translate-y-[6px] transition duration-300">
+                    <i class="fa fa-server text-4xl text-main mb-4"></i>
+                    <h3 class="text-xl font-medium mb-2">服务器运维</h3>
+                    <p class="text-slate-400">Linux调试、BBR优化、环境部署</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式板块【已填好你的邮箱：www.wwww.ren@gmail.com】 -->
+    <section id="mail" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-11 after:block after:w-14 after:h-[2px] after:bg-main after:mx-auto after:mt-3">联系邮箱</h2>
+            <div class="flex justify-center gap-9 flex-wrap">
+                <a href="https://github.com/wwwwwren-afk" class="glass w-20 h-20 rounded-full flex items-center justify-center hover:bg-main/20 transition">
+                    <i class="fa fa-github text-3xl"></i>
+                </a>
+                <!-- 邮箱已预设好，无需手动修改 -->
+                <a href="mailto:www.wwww.ren@gmail.com" class="glass w-20 h-20 rounded-full flex items-center justify-center hover:bg-main/20 transition">
+                    <i class="fa fa-envelope-o text-3xl"></i>
+                </a>
+                <a href="#" class="glass w-20 h-20 rounded-full flex items-center justify-center hover:bg-main/20 transition">
+                    <i class="fa fa-link text-3xl"></i>
+                </a>
+            </div>
+            <p class="text-center mt-6 text-slate-400">邮箱：www.wwww.ren@gmail.com</p>
+        </div>
+    </section>
+
+    <!--页脚版权【域名wwww.ren】 -->
+    <footer class="py-8 text-center border-t border-slate-800 text-slate-500 mt-10">
+        <p>©2026 wwww.ren | Powered By GitHub Pages</p>
+    </footer>
 </body>
 </html>
